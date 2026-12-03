@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="250" viewBox="0 0 410 250" role="img" aria-label="Student Management System: admin &amp; user dashboards">
+<title>Student Management System: admin &amp; user dashboards</title>
+<defs><style>
+  .serif{font-family:Georgia,'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif}
+  .mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}
+  .hand{font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive}.stamp{animation:wob 6s ease-in-out infinite;animation-delay:1.5s;transform-box:fill-box;transform-origin:center;opacity:.92}@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}</style></defs>
+
+<g transform="rotate(0.7 205 125)">
+  <rect x="14" y="14" width="382" height="226" rx="5" fill="#0f0d1f" opacity=".35" transform="translate(4 5)"/>
+  <rect x="14" y="14" width="382" height="226" rx="5" fill="#f6ecd9"/>
+  <line x1="14" y1="58" x2="396" y2="58" stroke="#e98a9b" stroke-width="1.2"/>
+  <g stroke="#9cc7e6" stroke-width=".8" opacity=".45"><line x1="14" y1="84" x2="396" y2="84"/><line x1="14" y1="110" x2="396" y2="110"/><line x1="14" y1="136" x2="396" y2="136"/><line x1="14" y1="162" x2="396" y2="162"/><line x1="14" y1="188" x2="396" y2="188"/></g>
+  <text x="34" y="36" class="mono" font-size="12" font-weight="700" fill="#c45f73">371.2</text>
+  <text x="34" y="51" class="mono" font-size="11" fill="#c45f73">SMS</text>
+  <text x="376" y="40" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.5" fill="#7a5a8c">WEB · BICOL UNIVERSITY</text>
+  <text x="34" y="92" class="serif" font-size="23" fill="#2a2347">Student Management</text><text x="34" y="118" class="serif" font-size="23" fill="#2a2347">System</text><text x="34" y="140" class="serif" font-size="13" font-style="italic" fill="#7a5a8c">admin &amp; user dashboards</text><text x="34" y="166" class="hand" font-size="12" fill="#3a2f63">Register, search, edit and approve student</text><text x="34" y="183" class="hand" font-size="12" fill="#3a2f63">records, with each role seeing its own view.</text><rect x="34" y="196" width="35.8" height="20" rx="10" fill="none" stroke="#7a5a8c" stroke-width="1"/><text x="51.9" y="210" text-anchor="middle" class="mono" font-size="10" fill="#3a2f63">PHP</text><rect x="75.8" y="196" width="49" height="20" rx="10" fill="none" stroke="#7a5a8c" stroke-width="1"/><text x="100.3" y="210" text-anchor="middle" class="mono" font-size="10" fill="#3a2f63">MySQL</text><rect x="130.8" y="196" width="82" height="20" rx="10" fill="none" stroke="#7a5a8c" stroke-width="1"/><text x="171.8" y="210" text-anchor="middle" class="mono" font-size="10" fill="#3a2f63">JavaScript</text><g class="stamp"><g transform="rotate(-7 321.6 205)"><rect x="267.2" y="192" width="108.80000000000001" height="26" rx="3" fill="none" stroke="#9cc7e6" stroke-width="2"/><text x="321.6" y="210" text-anchor="middle" class="mono" font-size="11" font-weight="700" letter-spacing="1" fill="#9cc7e6">ON THE SHELF</text></g></g>
+  <circle cx="205" cy="230" r="4.5" fill="#1d1a33"/>
+</g>
+</svg>
