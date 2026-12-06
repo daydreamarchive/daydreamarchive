@@ -4,10 +4,9 @@
 
 <br/>
 
-<a href="https://ella-mae-portfolio.vercel.app"><img src="assets/tab-portfolio.svg" width="23%" alt="Portfolio" /></a>
-<a href="https://ella-mae-portfolio.vercel.app/ELLA_MAE_DOLON_RESUME.pdf"><img src="assets/tab-resume.svg" width="23%" alt="Résumé (PDF)" /></a>
-<a href="https://github.com/daydreamarchive?tab=repositories"><img src="assets/tab-repos.svg" width="23%" alt="My repositories" /></a>
-<a href="https://ella-mae-portfolio.vercel.app"><img src="assets/tab-hello.svg" width="23%" alt="Say hello" /></a>
+<a href="assets/ELLA_MAE_DOLON_RESUME.pdf"><img src="assets/tab-resume.svg" width="31%" alt="Résumé (PDF)" /></a>
+<a href="https://github.com/daydreamarchive?tab=repositories"><img src="assets/tab-repos.svg" width="31%" alt="My repositories" /></a>
+<a href="mailto:dolonmaiah@gmail.com"><img src="assets/tab-hello.svg" width="31%" alt="Say hello" /></a>
 
 <br/><br/>
 
@@ -18,13 +17,13 @@
 <img src="assets/catalog-header.svg" width="100%" alt="The card catalog: things I've made, filed by subject." />
 
 <a href="https://ka-clinic-system-final.vercel.app"><img src="assets/catalog/1-ka.svg" width="49%" alt="K&A Anti-Rabies Vaccine System" /></a>
-<a href="https://ella-mae-portfolio.vercel.app"><img src="assets/catalog/2-veil.svg" width="49%" alt="Veil, a personal safety app" /></a>
-<a href="https://ella-mae-portfolio.vercel.app"><img src="assets/catalog/3-health.svg" width="49%" alt="Student Health Record System" /></a>
+<img src="assets/catalog/2-veil.svg" width="49%" alt="Veil, a personal safety app" />
+<img src="assets/catalog/3-health.svg" width="49%" alt="Student Health Record System" />
 <a href="https://github.com/daydreamarchive/Student_Management_System"><img src="assets/catalog/4-sms.svg" width="49%" alt="Student Management System" /></a>
 <a href="https://github.com/daydreamarchive/ABISO_JavaProject"><img src="assets/catalog/5-abiso.svg" width="49%" alt="ABISO" /></a>
 <a href="https://github.com/daydreamarchive/InventoryApp"><img src="assets/catalog/6-inventory.svg" width="49%" alt="InventoryApp" /></a>
 
-<sub><i>also in the stacks:</i> <a href="https://github.com/daydreamarchive/Dolon_BSIT3A_Minimal_API">a C# Minimal API</a> · <a href="https://github.com/daydreamarchive/Portfolio">this portfolio’s source</a></sub>
+<sub><i>also in the stacks:</i> <a href="https://github.com/daydreamarchive/Dolon_BSIT3A_Minimal_API">a C# Minimal API</a></sub>
 
 <br/><br/>
 
@@ -36,6 +35,6 @@
 
 <br/><br/>
 
-<a href="https://ella-mae-portfolio.vercel.app"><img src="assets/return-slip.svg" width="100%" alt="Return slip: that's it for this chapter, for now. Notes are always welcome." /></a>
+<a href="mailto:dolonmaiah@gmail.com"><img src="assets/return-slip.svg" width="100%" alt="Return slip: that's it for this chapter, for now. Notes are always welcome." /></a>
 
 </div>

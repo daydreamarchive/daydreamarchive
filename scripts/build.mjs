@@ -36,7 +36,6 @@ const frame = (w, h) => `<rect width="${w}" height="${h}" rx="18" fill="${C.nigh
 /* ---------------- index tabs (nav buttons) ---------------- */
 function tabs() {
   const items = [
-    ['portfolio', 'PORTFOLIO', 'the full story', C.peach],
     ['resume', 'RÉSUMÉ', 'one page, pdf', C.lav],
     ['repos', 'MY REPOS', 'browse the code', C.sky],
     ['hello', 'SAY HELLO', 'leave a note', C.rose],
