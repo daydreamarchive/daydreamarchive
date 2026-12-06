@@ -51,10 +51,10 @@ function tabs() {
 /* ---------------- catalog cards (projects) ---------------- */
 const PROJECTS = [
   { file: '1-ka', call: ['616.953', 'DOL'], drawer: 'CAPSTONE · 2025–NOW', title: ['K&A Anti-Rabies', 'Vaccine System'],
-    sub: 'web + mobile · animal-bite clinic', note: ['I built the clinic system and the patient app:', 'records, schedules, dose reminders, a chatbot.'],
+    sub: 'web + mobile · animal-bite clinic', note: ['Tracks vaccine records and dose schedules,', 'and reminds patients so no dose is missed.'],
     tags: ['React Native', 'Firebase', 'Web'], stamp: ['LIVE', C.sage] },
   { file: '2-veil', call: ['005.8', 'VEI'], drawer: 'PERSONAL · 2024', title: ['Veil'],
-    sub: 'a quiet personal-safety app', note: ['Lead designer: wireframes, prototypes and', 'the design system for discreet alerts.'],
+    sub: 'a quiet personal-safety app', note: ['Built for privacy, threat detection and', 'fast emergency help, with discreet alerts.'],
     tags: ['Figma', 'UI/UX', 'Design system'], stamp: ['LEAD DESIGNER', C.lav] },
   { file: '3-health', call: ['371.71', 'SHR'], drawer: 'SYS. ANALYSIS · 2025', title: ['Student Health', 'Record System'],
     sub: 'for the BU Polangui clinic', note: ['Designed the records flow, the sign-in, and', 'how private health data stays private.'],
