@@ -4,7 +4,6 @@
 
 <br/>
 
-<a href="assets/ELLA_MAE_DOLON_RESUME.pdf"><img src="assets/tab-resume.svg" width="31%" alt="Résumé (PDF)" /></a>
 <a href="https://github.com/daydreamarchive?tab=repositories"><img src="assets/tab-repos.svg" width="31%" alt="My repositories" /></a>
 <a href="mailto:dolonmaiah@gmail.com"><img src="assets/tab-hello.svg" width="31%" alt="Say hello" /></a>
 
