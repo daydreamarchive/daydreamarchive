@@ -57,7 +57,7 @@ const PROJECTS = [
     tags: ['React Native', 'Firebase', 'Web'], stamp: ['LIVE', C.sage] },
   { file: '2-veil', call: ['005.8', 'VEI'], drawer: 'PERSONAL · 2024', title: ['Veil'],
     sub: 'a quiet personal-safety app', note: ['Built for privacy, threat detection and', 'fast emergency help, with discreet alerts.'],
-    tags: ['Figma', 'UI/UX', 'Design system'], stamp: ['LEAD DESIGNER', C.lav] },
+    tags: ['Figma', 'UI/UX', 'Design system'], stamp: ['DESIGN', C.lav] },
   { file: '3-health', call: ['371.71', 'SHR'], drawer: 'SYS. ANALYSIS · 2025', title: ['Student Health', 'Record System'],
     sub: 'for the BU Polangui clinic', note: ['Designed the records flow, the sign-in, and', 'how private health data stays private.'],
     tags: ['Systems design', 'Auth', 'Privacy'], stamp: ['DESIGNED', C.peach] },
