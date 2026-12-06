@@ -38,9 +38,9 @@
     <text x="60" y="218" class="mono" font-size="9" fill="#7a5a8c">BRANCH</text>
     <text x="162" y="220" class="hand" font-size="15" fill="#2a2347">BU Polangui, Albay</text>
     <text x="60" y="244" class="mono" font-size="9" fill="#7a5a8c">READING</text>
-    <text x="162" y="246" class="hand" font-size="15" fill="#2a2347">the K&amp;A capstone ✎</text>
+    <text x="162" y="246" class="hand" font-size="15" fill="#2a2347">one more chapter ✎</text>
     <text x="60" y="270" class="mono" font-size="9" fill="#7a5a8c">DUE</text>
-    <text x="162" y="272" class="hand" font-size="15" fill="#2a2347">graduation day ♡</text>
+    <text x="162" y="272" class="hand" font-size="15" fill="#2a2347">renewed, as always ♡</text>
 
     <!-- stamps -->
     <g class="stamp s1"><g transform="rotate(-6 110 312)">
