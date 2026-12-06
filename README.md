@@ -6,7 +6,7 @@
 
 <a href="https://ella-mae-portfolio.vercel.app"><img src="assets/tab-portfolio.svg" width="23%" alt="Portfolio" /></a>
 <a href="https://ella-mae-portfolio.vercel.app/ELLA_MAE_DOLON_RESUME.pdf"><img src="assets/tab-resume.svg" width="23%" alt="Résumé (PDF)" /></a>
-<a href="https://ka-clinic-system-final.vercel.app"><img src="assets/tab-capstone.svg" width="23%" alt="K&A capstone, live" /></a>
+<a href="https://github.com/daydreamarchive?tab=repositories"><img src="assets/tab-repos.svg" width="23%" alt="My repositories" /></a>
 <a href="https://ella-mae-portfolio.vercel.app"><img src="assets/tab-hello.svg" width="23%" alt="Say hello" /></a>
 
 <br/><br/>

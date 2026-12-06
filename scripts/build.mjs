@@ -35,7 +35,7 @@ function tabs() {
   const items = [
     ['portfolio', 'PORTFOLIO', 'the full story', C.peach],
     ['resume', 'RÉSUMÉ', 'one page, pdf', C.lav],
-    ['capstone', 'K&A LIVE', 'try the capstone', C.sky],
+    ['repos', 'MY REPOS', 'browse the code', C.sky],
     ['hello', 'SAY HELLO', 'leave a note', C.rose],
   ];
   for (const [file, label, sub, col] of items) {
