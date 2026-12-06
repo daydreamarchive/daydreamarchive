@@ -5,15 +5,18 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LILY_DEFS, lily, bud, leaf } from './lily.mjs';
 
 const USER = process.env.GH_USER || 'daydreamarchive';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 mkdirSync(join(OUT, 'catalog'), { recursive: true });
 
+// the night garden: plum dusk, lily pinks, leaf greens and pollen gold
 const C = {
-  night: '#1d1a33', panel: '#26213f', line: '#3d3560', paper: '#f6ecd9', paper2: '#efe1c7',
-  peach: '#f4b393', rose: '#e98a9b', roseInk: '#c45f73', lav: '#b9a6e8', sky: '#9cc7e6',
-  gold: '#f2cf7a', sage: '#9ccfa4', muted: '#a99fc9', soft: '#d8cdf2', ink: '#2a2347',
+  night: '#1b1520', panel: '#271e2d', line: '#3e3045', paper: '#f8eee6', paper2: '#f1e2d8',
+  peach: '#f4a9b8', rose: '#e4718d', roseInk: '#b23a59', lav: '#d4b5e2', sky: '#a9cba1',
+  gold: '#eaa75b', sage: '#8fbf8a', muted: '#a892ad', soft: '#e6d6e2', ink: '#2c2231',
+  plank: '#4a3646', plankDark: '#120d15', stem: '#5f8a5c',
 };
 const FONTS = `
   .serif{font-family:Georgia,'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif}
@@ -23,7 +26,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const svg = (w, h, title, body, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
-<defs><style>${FONTS}${css}</style></defs>
+<defs>${LILY_DEFS}<style>${FONTS}${css}</style></defs>
 ${body}
 </svg>
 `;
@@ -42,6 +45,7 @@ function tabs() {
     const body = `
 <path d="M2 18 Q2 6 14 6 L50 6 Q58 6 62 0 L130 0 Q136 6 144 6 L186 6 Q198 6 198 18 L198 58 Q198 66 190 66 L10 66 Q2 66 2 58Z" fill="${C.night}" stroke="${col}" stroke-width="1.5"/>
 <rect x="66" y="3" width="62" height="3" rx="1.5" fill="${col}"/>
+${lily(24, 38, 0.09, 15, col === C.lav || col === C.sky)}
 <text x="100" y="35" text-anchor="middle" class="mono" font-size="13" font-weight="700" letter-spacing="2.5" fill="${col}">${esc(label)}</text>
 <text x="100" y="54" text-anchor="middle" class="serif" font-size="12" font-style="italic" fill="${C.muted}">${esc(sub)} ↗</text>`;
     save(`tab-${file}.svg`, svg(200, 68, label, body));
@@ -90,13 +94,14 @@ function card(p, i) {
   const stamp = `<g class="stamp"><g transform="rotate(-7 ${W - 34 - sw / 2} 205)"><rect x="${W - 34 - sw}" y="192" width="${sw}" height="26" rx="3" fill="none" stroke="${sc}" stroke-width="2"/><text x="${W - 34 - sw / 2}" y="210" text-anchor="middle" class="mono" font-size="11" font-weight="700" letter-spacing="1" fill="${sc}">${esc(st)}</text></g></g>`;
   const body = `
 <g transform="rotate(${tilt} ${W / 2} ${H / 2})">
-  <rect x="14" y="14" width="${W - 28}" height="${H - 24}" rx="5" fill="#0f0d1f" opacity=".35" transform="translate(4 5)"/>
+  <rect x="14" y="14" width="${W - 28}" height="${H - 24}" rx="5" fill="#0d090f" opacity=".35" transform="translate(4 5)"/>
   <rect x="14" y="14" width="${W - 28}" height="${H - 24}" rx="5" fill="${C.paper}"/>
   <line x1="14" y1="58" x2="${W - 14}" y2="58" stroke="${C.rose}" stroke-width="1.2"/>
   <g stroke="${C.sky}" stroke-width=".8" opacity=".45">${[84, 110, 136, 162, 188].map((l) => `<line x1="14" y1="${l}" x2="${W - 14}" y2="${l}"/>`).join('')}</g>
   <text x="34" y="36" class="mono" font-size="12" font-weight="700" fill="${C.roseInk}">${esc(p.call[0])}</text>
   <text x="34" y="51" class="mono" font-size="11" fill="${C.roseInk}">${esc(p.call[1])}</text>
   <text x="${W - 34}" y="40" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.5" fill="#7a5a8c">${esc(p.drawer)}</text>
+  <g opacity=".95"><path d="M${W - 62} 168 C${W - 60} 140 ${W - 66} 118 ${W - 58} 96" fill="none" stroke="${C.stem}" stroke-width="2.2" stroke-linecap="round"/>${leaf(W - 61, 158, 0.45, -38)}${lily(W - 58, 92, 0.15, [-18, 22, -8, 14, -24, 10][i % 6], i % 2 === 1)}</g>
   ${title}${sub}${note}${tags}${stamp}
   <circle cx="${W / 2}" cy="${H - 20}" r="4.5" fill="${C.night}"/>
 </g>`;
@@ -106,7 +111,7 @@ function card(p, i) {
 
 function catalogHeader() {
   const W = 840, H = 120;
-  const drawers = [0, 1, 2, 3, 4, 5].map((k) => {
+  const drawers = [0, 1, 2, 3, 4].map((k) => {
     const x = 470 + k * 58;
     return `<rect x="${x}" y="30" width="50" height="34" rx="3" fill="${C.panel}" stroke="${C.line}"/><rect x="${x + 15}" y="40" width="20" height="8" rx="1" fill="${C.paper}" opacity=".85"/><circle cx="${x + 25}" cy="56" r="2.6" fill="${C.gold}"/>`;
   }).join('');
@@ -115,7 +120,10 @@ function catalogHeader() {
 <text x="40" y="82" class="serif" font-size="22" fill="${C.paper}">Things I’ve made, <tspan font-style="italic" fill="${C.peach}">filed by subject.</tspan></text>
 <text x="40" y="104" class="mono" font-size="11" fill="${C.muted}">call numbers are real Dewey classes, because of course they are</text>
 ${drawers}
-<text x="644" y="88" text-anchor="middle" class="mono" font-size="10" letter-spacing="2" fill="${C.muted}">A–F · 000–999</text>`;
+<path d="M772 64 h30 l-4 -26 h-22z" fill="${C.roseInk}"/>
+<path d="M787 40 C786 28 782 20 778 12 M787 40 C790 30 796 24 802 20" fill="none" stroke="${C.stem}" stroke-width="1.8" stroke-linecap="round"/>
+${lily(778, 14, 0.085, -14)}${lily(803, 19, 0.065, 20, true)}${bud(787, 40, 0.22, 4)}
+<text x="616" y="88" text-anchor="middle" class="mono" font-size="10" letter-spacing="2" fill="${C.muted}">A–F · 000–999</text>`;
   save('catalog-header.svg', svg(W, H, 'The card catalog: things I have made, filed by subject', body));
 }
 
@@ -145,7 +153,7 @@ function toolShelf() {
     const gap = 3, groupGap = 70;
     const total = groups.reduce((s, g) => s + g.books.reduce((a, x) => a + x.w + gap, 0), 0) + groupGap * (groups.length - 1);
     let x = (W - total) / 2;
-    body += `<rect x="34" y="${base}" width="${W - 68}" height="9" rx="2" fill="#4a3d6e"/><rect x="34" y="${base + 9}" width="${W - 68}" height="4" fill="#15132a"/>`;
+    body += `<rect x="34" y="${base}" width="${W - 68}" height="9" rx="2" fill="${C.plank}"/><rect x="34" y="${base + 9}" width="${W - 68}" height="4" fill="${C.plankDark}"/>`;
     groups.forEach((g, gi) => {
       const gx = x;
       g.books.forEach((bk, k) => {
@@ -165,7 +173,7 @@ function toolShelf() {
     });
     // little decorations between groups
     const midX = (W - total) / 2 + groups[0].books.reduce((a, b) => a + b.w + gap, 0) + groupGap / 2 - 2;
-    if (r === 0) body += `<g><path d="M${midX - 12} ${base} l4 -26 h16 l4 26z" fill="${C.roseInk}"/><path d="M${midX} ${base - 26} q-14 -22 -4 -36 q6 12 4 36 q10 -26 20 -26 q-4 18 -20 26" fill="${C.sage}"/></g>`;
+    if (r === 0) body += `<g><path d="M${midX} ${base - 30} C${midX - 2} ${base - 60} ${midX - 8} ${base - 80} ${midX - 10} ${base - 96} M${midX} ${base - 30} C${midX + 4} ${base - 52} ${midX + 12} ${base - 64} ${midX + 18} ${base - 72}" fill="none" stroke="${C.stem}" stroke-width="2" stroke-linecap="round"/>${leaf(midX - 1, base - 34, 0.42, -30)}${leaf(midX + 1, base - 40, 0.36, 34)}${lily(midX - 10, base - 98, 0.12, -12)}${lily(midX + 19, base - 74, 0.085, 24, true)}<path d="M${midX - 13} ${base} l3 -32 h20 l3 32z" fill="${C.paper}" opacity=".92"/><path d="M${midX - 10} ${base - 32} h20" stroke="${C.night}" stroke-opacity=".15"/></g>`;
     if (r === 1) body += `<g><rect x="${midX - 12}" y="${base - 26}" width="24" height="26" rx="4" fill="${C.paper}"/><path d="M${midX + 12} ${base - 20} q10 0 10 8 q0 8 -10 8" fill="none" stroke="${C.paper}" stroke-width="3"/><path class="steam" d="M${midX - 4} ${base - 32} q-4 -6 0 -12 q4 -6 0 -12 M${midX + 4} ${base - 34} q-4 -6 0 -12" stroke="${C.muted}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
     if (r === 2) body += `<g><circle cx="${midX}" cy="${base - 16}" r="16" fill="${C.ink}"/><circle cx="${midX}" cy="${base - 16}" r="12" fill="${C.paper}"/><line x1="${midX}" y1="${base - 16}" x2="${midX}" y2="${base - 25}" stroke="${C.ink}" stroke-width="1.6"/><line x1="${midX}" y1="${base - 16}" x2="${midX + 6}" y2="${base - 14}" stroke="${C.ink}" stroke-width="1.6"/></g>`;
   });
@@ -218,7 +226,7 @@ async function readingLog() {
     books += `<g class="b" style="animation-delay:${(i * 0.025).toFixed(2)}s"><rect x="${x}" y="${shelfY - h}" width="${bw}" height="${h}" rx="1.5" fill="${col}"><title>${fmt(w.days[0].date)}: ${w.count} contributions</title></rect><rect x="${x}" y="${shelfY - h + 6}" width="${bw}" height="2" fill="${C.night}" opacity=".2"/><rect x="${x}" y="${shelfY - 10}" width="${bw}" height="2" fill="${C.night}" opacity=".2"/></g>`;
     if (i === bi) {
       const bx = x + bw / 2;
-      books += `<path d="M${bx - 3} ${shelfY - h - 4} v-14 l3 -3 3 3 v14z" fill="${C.roseInk}"/>`;
+      books += `<path d="M${bx} ${shelfY - h} v-12" stroke="${C.stem}" stroke-width="1.6"/>${lily(bx, shelfY - h - 16, 0.06, 10)}`;
     }
   });
   const bx = x0 + bi * slot + slot / 2;
@@ -234,7 +242,7 @@ async function readingLog() {
 <text x="${W - 40}" y="44" text-anchor="end" class="mono" font-size="10" letter-spacing="1.5" fill="${C.muted}">● RESHELVED ${fmt(updated)}</text>
 <text x="40" y="66" class="serif" font-size="13" font-style="italic" fill="${C.soft}">one book per week of the past year · the busier the week, the thicker the chapter</text>
 ${books}${callout}
-<rect x="28" y="${shelfY}" width="${W - 56}" height="8" rx="2" fill="#4a3d6e"/><rect x="28" y="${shelfY + 8}" width="${W - 56}" height="3" fill="#15132a"/>
+<rect x="28" y="${shelfY}" width="${W - 56}" height="8" rx="2" fill="${C.plank}"/><rect x="28" y="${shelfY + 8}" width="${W - 56}" height="3" fill="${C.plankDark}"/>
 ${months}
 <line x1="40" y1="${H - 62}" x2="${W - 40}" y2="${H - 62}" stroke="${C.line}" stroke-dasharray="3 5"/>
 ${statSvg}`;
@@ -246,7 +254,9 @@ ${statSvg}`;
 function footer() {
   const W = 840, H = 190;
   const body = `${frame(W, H)}
-<g class="float"><g fill="${C.paper}" opacity=".9"><ellipse cx="702" cy="54" rx="26" ry="9"/><circle cx="694" cy="47" r="11"/><circle cx="709" cy="45" r="9"/></g></g>
+<path d="M700 96 C700 80 694 66 690 52 M702 96 C706 82 716 72 726 66" fill="none" stroke="${C.stem}" stroke-width="2" stroke-linecap="round"/>
+${leaf(701, 94, 0.38, -34)}${bud(704, 96, 0.3, 28)}
+<g class="float">${lily(690, 48, 0.13, -10)}${lily(727, 64, 0.09, 22, true)}</g>
 <path class="tw" d="M760 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="${C.gold}"/>
 <path class="tw2" d="M650 40 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="${C.lav}"/>
 <rect x="640" y="140" width="130" height="16" rx="2" fill="${C.lav}"/>
@@ -254,7 +264,7 @@ function footer() {
 <rect x="660" y="108" width="96" height="16" rx="2" fill="${C.sky}"/>
 <rect x="666" y="96" width="80" height="12" rx="2" fill="${C.rose}"/>
 <path d="M730 108 v26 l5 -5 5 5 v-26z" fill="${C.roseInk}"/>
-<rect x="600" y="156" width="210" height="6" rx="2" fill="#4a3d6e"/>
+<rect x="600" y="156" width="210" height="6" rx="2" fill="${C.plank}"/>
 <text x="40" y="52" class="mono" font-size="12" letter-spacing="3" fill="${C.peach}">05 · RETURN SLIP</text>
 <text x="40" y="92" class="serif" font-size="24" fill="${C.paper}">That’s it for this chapter, <tspan font-style="italic" fill="${C.peach}">for now.</tspan></text>
 <text x="40" y="122" class="serif" font-size="14.5" fill="${C.soft}">Thanks for browsing the archive. If something here sparked an idea,</text>
